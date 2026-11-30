@@ -1,6 +1,10 @@
 Knight Armor and Weapons Changelog
 ==================================
 
+1.1.2-Fabric-mc26.1
+-------------------
+Fixes
+ - Armor now follows the animations of Entity Model Features resource packs (for example Fresh Animations or the shambling animation of Zombified Player) instead of staying in the default pose.
 1.1.1-Fabric-mc26.1
 -------------------
 New
