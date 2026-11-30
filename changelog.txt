@@ -1,6 +1,10 @@
 Knight Armor and Weapons Changelog
 ==================================
 
+1.1.2-NeoForge-mc26.3
+---------------------
+Fixes
+ - Armor now follows the animations of Entity Model Features resource packs (for example Fresh Animations or the shambling animation of Zombified Player) instead of staying in the default pose.
 1.1.1-NeoForge-mc26.3
 ---------------------
 New
