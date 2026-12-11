@@ -1,6 +1,10 @@
 Knight Armor and Weapons Changelog
 ==================================
 
+1.1.3-NeoForge-mc26.1
+---------------------
+Fixes
+ - Spiked Mace and Hand Scythe: hits from behind (outside the blocking angle) on an enemy with a raised shield now deal full damage. Before, they counted as hits on the shield: only half of the damage got through and the Spiked Mace disabled the shield
 1.1.2-NeoForge-mc26.1
 ---------------------
 Fixes
