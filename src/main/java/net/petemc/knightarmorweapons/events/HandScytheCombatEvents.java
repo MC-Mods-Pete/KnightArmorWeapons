@@ -20,7 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  *   A) Armor Penalty: 2.5% damage reduction per armor point (max 50% at 20 points)
  *   B) Shield Bypass: the main hit goes through a raised shield but deals only 50% damage.
- *                     LivingEntityMixin makes applyItemBlocking() in hurtServer() return 0,
+ *                     LivingEntityMixin makes applyItemBlocking() in hurtServer() return nothing,
  *                     cleave hits are blocked normally (same as Forge).
  */
 public class HandScytheCombatEvents {

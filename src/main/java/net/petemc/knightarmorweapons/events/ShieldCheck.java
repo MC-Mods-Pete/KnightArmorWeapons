@@ -39,6 +39,6 @@ public final class ShieldCheck {
         } else {
             angle = (float) Math.PI;
         }
-        return blocksAttacks.resolveBlockedDamage(source, damage, angle) > 0.0F;
+        return blocksAttacks.resolveBlockedDamage(source, damage, angle).isPresent();
     }
 }

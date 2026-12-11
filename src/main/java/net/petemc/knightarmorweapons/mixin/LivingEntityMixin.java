@@ -2,6 +2,7 @@ package net.petemc.knightarmorweapons.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -72,11 +73,12 @@ public abstract class LivingEntityMixin {
     @WrapOperation(
         method = "hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z",
         at = @At(value = "INVOKE",
-                 target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F")
+                 target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;")
     )
-    private float knightmod_scytheShieldBypass(LivingEntity self, ServerLevel level, DamageSource source, float damage,
-                                               Operation<Float> original) {
-        if (HandScytheCombatEvents.bypassesShield(self, source)) return 0.0F;
+    private Optional<Float> knightmod_scytheShieldBypass(LivingEntity self, ServerLevel level, DamageSource source, float damage,
+                                                         Operation<Optional<Float>> original) {
+        // Since 26.4 an empty Optional means "not blocked"
+        if (HandScytheCombatEvents.bypassesShield(self, source)) return Optional.empty();
         return original.call(self, level, source, damage);
     }
 }
