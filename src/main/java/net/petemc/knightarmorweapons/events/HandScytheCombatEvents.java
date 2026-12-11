@@ -62,6 +62,10 @@ public class HandScytheCombatEvents {
      */
     @SubscribeEvent
     public static void onShieldBlock(LivingShieldBlockEvent event) {
+        // NeoForge fires this event for every hit on a raised shield, also from behind (blocking angle not checked):
+        // only react if vanilla would really block this hit (same as ShieldCheck on Fabric)
+        if (!event.getOriginalBlock() || event.getOriginalBlockedDamage() <= 0.0F) return;
+
         LivingEntity blocker = event.getEntity();
 
         // Cleave hits are blocked normally, only the main hit bypasses the shield
