@@ -1,6 +1,10 @@
 Knight Armor and Weapons Changelog
 ==================================
 
+1.1.3-Fabric-mc26.4
+-------------------
+New
+ - First release for Fabric 26.4, with the same content and behavior as the other versions: Knight armor with its own 3D model, Knight Longsword, Spiked Mace, Hand Scythe and throwing axe. Requires the Fabric API and Minecraft 26.4 or newer
 1.1.2-Fabric-mc26.3
 -------------------
 Fixes
